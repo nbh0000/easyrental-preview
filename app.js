@@ -23,7 +23,12 @@
   const on = list => list.filter(x => x.show !== false);
   const products = on(S.products), gifts = S.gift.wait ? [] : on(S.gifts), reviews = on(S.reviews);
 
-  $('#prod').innerHTML = [S.form.productNone, ...products.map(p => p.opt || p.name)].map(n => `<option>${esc(n)}</option>`).join('');
+  $('#prod').innerHTML = on(S.needs).map(n => n.text).map(n => `<option>${esc(n)}</option>`).join('');
+
+  // 상품에서 넘어오면 고른 제품을 신청서에 따로 적어 둔다
+  const picked = $('#picked'); $('span', picked).textContent = S.form.picked;
+  const choose = name => { $('b', picked).textContent = name; $('input', picked).value = name; picked.hidden = !name; };
+  $('button', picked).addEventListener('click', () => { choose(''); $('#prod').focus(); });
 
   // 왼쪽 진열대에 고른 제품을 크게, 오른쪽에 전체 제품과 요금을 한 줄씩
   const stage = $('#stage'), lineup = $('#lineup');
@@ -34,7 +39,7 @@
     const p = products[i]; if (!p) return;
     stage.innerHTML = `${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" width="640" height="640">` : ''}<div class="shelf"><div><p class="nm">${esc(p.name)}</p><p class="pr">${price(p)}</p></div><a class="btn btn-main" href="#consult">${esc(S.best.button)}</a></div>`;
     $$('.row', lineup).forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
-    $('a', stage).addEventListener('click', () => { $('#prod').selectedIndex = i + 1; });
+    $('a', stage).addEventListener('click', () => choose(p.name));
   };
   lineup.addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; pick(+b.dataset.i);
     // 휴대폰에서는 목록이 진열대 아래에 있어 바뀐 제품이 보이도록 올린다
@@ -119,7 +124,7 @@
     body.page = location.href.slice(0, 500); body.source = q.get('utm_source') || document.referrer.slice(0, 300) || '직접 방문'; body.campaign = q.get('utm_campaign') || '';
     try {
       const r = await fetch('api/inquiry.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), d = await r.json();
-      if (!r.ok) throw new Error(d.error); f.reset(); say(S.form.done);
+      if (!r.ok) throw new Error(d.error); f.reset(); choose(''); say(S.form.done);
     } catch (err) { say(S.form.errSend, true); } finally { btn.disabled = false; }
   });
 })();

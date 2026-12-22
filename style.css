@@ -204,3 +204,6 @@ footer b{display:block;font-size:1rem;color:#eef1f3;margin-bottom:8px}footer dl{
   .dock .btn{min-height:48px;font-size:.9375rem}
 }
 @media(max-width:359.98px){.shelf{flex-wrap:wrap}.shelf .btn{width:100%}}
+.picked{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:0 4px 0 14px;background:var(--accent-soft);border-radius:var(--r-btn);font-size:.9375rem}.picked span{color:var(--ink-2)}.picked b{flex:1;min-width:0}
+.picked button{width:44px;height:44px;border:0;background:none;font-size:18px;color:var(--ink-2)}
+@media(min-width:600px) and (max-width:1023.98px){.gift:nth-child(5n+1) img{object-fit:contain;background:#fff}}

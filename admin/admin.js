@@ -12,7 +12,7 @@
   const PAGES = [
     { id: 'inq', name: '상담 신청', icon: 'chat-text' },
     { id: 'best', name: '렌탈상품', icon: 'drop', parts: [['best', '섹션 문구', [...head, ['badge', '제목 옆 강조 문구'], ['button', '상품 아래 버튼']]]],
-      list: ['products', '상품 목록', [['name', '상품 이름'], ['opt', '신청서에 보일 이름'], ['group', '묶음 이름'], ['promo', '할인 월 요금 (숫자)'], ['price', '원래 월 요금 (비우면 숨김)'], ['img', '상품 사진', 'image']], p => `${p.group}${p.promo ? `, 월 ${p.promo}원` : ''}`] },
+      list: ['products', '상품 목록', [['name', '상품 이름'], ['group', '묶음 이름'], ['promo', '할인 월 요금 (숫자)'], ['price', '원래 월 요금 (비우면 숨김)'], ['img', '상품 사진', 'image']], p => `${p.group}${p.promo ? `, 월 ${p.promo}원` : ''}`] },
     { id: 'gift', name: '사은품', icon: 'gift', parts: [['gift', '섹션 문구', [show, ['wait', '품목 확정 전이라 빈 틀로 보이기', 'toggle'], ...head.slice(1), ['text', '제목 아래 설명', 'area'], ['empty', '빈 틀에 보일 글']]]],
       list: ['gifts', '사은품 목록', [['name', '품목 이름. [브랜드] 를 앞에 쓰면 브랜드가 따로 보입니다'], ['img', '사진', 'image']], () => ''], many: true },
     { id: 'why', name: '렌탈 혜택', icon: 'percent', parts: [['why', '섹션 문구와 사진', [...head, ['text', '제목 아래 설명', 'area'], ['image', '왼쪽 사진', 'image']]]],
@@ -22,8 +22,9 @@
     { id: 'faq', name: '자주 묻는 질문', icon: 'question', parts: [['faq', '섹션 문구와 배경', [...head, ['text', '제목 아래 설명', 'area'], ['image', '배경 사진', 'image']]]],
       list: ['faqs', '질문 목록', [['q', '질문'], ['a', '답변', 'area']], f => f.a] },
     { id: 'form', name: '신청서', icon: 'note-pencil', parts: [
-      ['form', '신청서 문구', [['title', '제목'], ['text', '전화번호 위 설명'], ['callButton', '전화 버튼'], ['kakaoButton', '카카오톡 버튼'], ['name', '이름 칸'], ['namePh', '이름 칸 안내'], ['tel', '연락처 칸'], ['telPh', '연락처 칸 안내'], ['product', '제품 칸'], ['productNone', '제품을 안 골랐을 때'], ['agree', '동의 문구'], ['agreeView', '동의 내용 보기'], ['button', '신청 버튼'], ['note', '버튼 아래 안내'], ['done', '접수된 뒤 안내', 'area'], ['errSend', '접수 실패 안내', 'area'], ['errName', '이름 오류'], ['errTel', '연락처 오류'], ['errAgree', '동의 오류'], ['image', '배경 사진', 'image']]],
-      ['dock', '휴대폰 아래 고정 버튼', [['call', '전화'], ['kakao', '카카오톡'], ['form', '상담 신청']]]] },
+      ['form', '신청서 문구', [['title', '제목'], ['text', '전화번호 위 설명'], ['callButton', '전화 버튼'], ['kakaoButton', '카카오톡 버튼'], ['name', '이름 칸'], ['namePh', '이름 칸 안내'], ['tel', '연락처 칸'], ['telPh', '연락처 칸 안내'], ['product', '선택 칸'], ['picked', '상품에서 고른 제품 앞 글자'], ['agree', '동의 문구'], ['agreeView', '동의 내용 보기'], ['button', '신청 버튼'], ['note', '버튼 아래 안내'], ['done', '접수된 뒤 안내', 'area'], ['errSend', '접수 실패 안내', 'area'], ['errName', '이름 오류'], ['errTel', '연락처 오류'], ['errAgree', '동의 오류'], ['image', '배경 사진', 'image']]],
+      ['dock', '휴대폰 아래 고정 버튼', [['call', '전화'], ['kakao', '카카오톡'], ['form', '상담 신청']]]],
+      list: ['needs', '선택 칸 항목', [['text', '항목 문구']], () => ''] },
     { id: 'hero', name: '특가 배너', icon: 'image', hint: '지금은 꺼져 있습니다. 켜면 맨 위에 배너가 나옵니다.', hintIf: () => !S.hero.show, parts: [['hero', '문구와 사진', [show, ['label', '제목 위 영문'], ['title', '제목', 'area'], ['now', '크게 보일 월 요금 (숫자)'], ['tag', '요금 아래 제품 이름'], ['was', '원래 요금'], ['text', '설명', 'area'], ['button', '버튼'], ['alt', '사진 설명 (화면 낭독용)'], ['image', 'PC 사진', 'image'], ['imageM', '휴대폰 사진', 'image']]]] },
     { id: 'site', name: '기본 정보', icon: 'storefront', parts: [
       ['site', '이름과 연락처', [['brand', '상호'], ['tagline', '상호 옆 설명'], ['phone', '전화번호'], ['kakao', '카카오톡 채널 주소 (https://)'], ['color', '포인트 색상', 'color'], ['index', '네이버·구글 검색에 노출', 'toggle'], ['title', '검색 결과 제목'], ['description', '검색 결과 설명', 'area']]],
@@ -71,7 +72,7 @@
   const card = (title, extra = '') => { const c = document.createElement('section'); c.className = 'card'; c.innerHTML = `<div class="hd"><h2>${esc(title)}</h2>${extra}</div>`; return c; };
 
   const listCard = p => {
-    const [key, title, fields, sub] = p.list, L = S[key], first = fields[0][0], pic = fields.some(f => f[2] === 'image'), noun = { products: '상품', gifts: '사은품', benefits: '혜택', reviews: '후기', faqs: '질문', privacy: '항목' }[key];
+    const [key, title, fields, sub] = p.list, L = S[key], first = fields[0][0], pic = fields.some(f => f[2] === 'image'), noun = { products: '상품', gifts: '사은품', benefits: '혜택', reviews: '후기', faqs: '질문', privacy: '항목', needs: '항목' }[key];
     const c = card(`${title} ${L.length}개`, `<div class="tabs">${p.many ? '<label class="btn"><i class="ph ph-images" aria-hidden="true"></i><span>사진 여러 장 올리기</span><input type="file" multiple accept="image/jpeg,image/png,image/webp"></label>' : ''}<button class="btn" type="button" data-add><i class="ph ph-plus" aria-hidden="true"></i>${noun} 추가</button></div>`);
     if (!L.length) c.insertAdjacentHTML('beforeend', `<p class="empty">${key === 'gifts' ? '아직 올린 사은품이 없습니다. 홈페이지에는 빈 틀이 보입니다.' : `등록된 ${noun}이 없습니다.`}</p>`);
     L.forEach((o, i) => {
@@ -149,6 +150,6 @@
     } catch (x) { toast(x.message, true); } finally { b.disabled = false; b.textContent = '저장'; }
   };
   window.ADMIN_FIELDS = PAGES.flatMap(p => [...(p.parts || []).flatMap(([k, , f]) => f.map(x => `${k}.${x[0]}`)), ...(p.list ? [...p.list[2].map(x => `${p.list[0]}.${x[0]}`), `${p.list[0]}.show`] : [])]);
-  if (A.demo) { inq = [{ id: '1', at: '2026-12-22 10:20:00', name: '예시 신청 1', tel: '010-0000-0000', product: '스위치 정수기', source: '직접 방문', status: '새 신청', memo: '' }, { id: '2', at: '2026-12-21 16:05:00', name: '예시 신청 2', tel: '010-0000-0000', product: '비데', source: 'naver', status: '완료', memo: '예시 메모' }]; go(location.hash.slice(1)); }
+  if (A.demo) { inq = [{ id: '1', at: '2026-12-22 10:20:00', name: '예시 신청 1', tel: '010-0000-0000', product: '스위치 정수기, 냉수와 온수가 필요해요', source: '직접 방문', status: '새 신청', memo: '' }, { id: '2', at: '2026-12-21 16:05:00', name: '예시 신청 2', tel: '010-0000-0000', product: '상담 후 결정할게요', source: 'naver', status: '완료', memo: '예시 메모' }]; go(location.hash.slice(1)); }
   else { go(location.hash.slice(1)); call('inquiries').then(d => { inq = d.list; nav(); if (page.id === 'inq') draw(); }).catch(x => toast(x.message, true)); }
 })();
