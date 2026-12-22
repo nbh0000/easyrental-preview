@@ -34,7 +34,11 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}label.btn:focu
 .ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:6px;background:none;font-size:20px;color:var(--ink-2)}.ic:disabled{opacity:.3;cursor:default}.ic.del{color:var(--red)}
 .it .sw span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .it .bd{padding:14px;border-top:1px solid var(--line)}
-@media(max-width:559px){.it .bar{flex-wrap:wrap}.it .op{flex-basis:100%}.it .sw{margin-right:auto}}
+/* 순서 옮기기 손잡이. 손가락으로 끌 때 화면이 같이 밀리지 않게 한다 */
+.grip{cursor:grab;touch-action:none;width:36px;font-size:22px;color:var(--ink-3)}.drag{position:relative;z-index:3;border-color:var(--accent);box-shadow:0 14px 28px -12px rgb(21 32 42/.4)}.drag .grip{cursor:grabbing}
+.moved{animation:moved 1.2s ease-out}@keyframes moved{from{background:var(--soft);border-color:var(--accent)}}
+@media(prefers-reduced-motion:reduce){.moved{animation:none}}
+@media(max-width:559px){.it .bar{flex-wrap:wrap}.it .op{flex-basis:calc(100% - 40px)}.it .sw{margin-right:auto}}
 .empty{padding:28px 16px;border:1px dashed #b8c2ca;border-radius:8px;text-align:center;color:var(--ink-2)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .inq{display:grid;gap:12px;padding:16px 0;border-top:1px solid var(--line)}.inq .who{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.inq .who b{font-size:16px}.inq a{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
