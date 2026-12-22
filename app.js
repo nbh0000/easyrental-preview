@@ -4,14 +4,22 @@
   // 상담 신청서의 관심 제품 이름(원본 순서와 같다)
   const opts = $$('#prod option').slice(1).map(o => o.text);
 
-  // 첫 상품은 크게, 정수기가 아닌 공기청정기·비데는 가로형
-  $('#goods').innerHTML = D.products.map((p, i) => `<button type="button" class="good ${i === 0 ? 'lead' : i > 4 ? 'wide' : ''}" data-i="${i}" aria-label="${esc(p.name)} 월 ${p.promo}원, 무료 상담 신청">
-    <span class="badge">프로모션</span><span class="in"><img src="${p.img}" alt="" width="640" height="640" loading="lazy">
-    <span class="tx"><span class="nm">${esc(p.name)}</span><span class="was num">월 ${p.price}원</span><span class="now num">월<b>${p.promo}</b>원</span></span></span></button>`).join('');
-  $('#goods').addEventListener('click', e => {
-    const b = e.target.closest('.good'); if (!b) return;
-    $('#prod').value = opts[b.dataset.i]; $('#consult').scrollIntoView();
-  });
+  // 왼쪽 진열대에 고른 제품을 크게, 오른쪽에 전체 제품과 요금을 한 줄씩
+  const stage = $('#stage'), lineup = $('#lineup');
+  const price = p => `<span class="was num">월 ${p.price}원</span><span class="now num">월<b>${p.promo}</b>원</span>`;
+  const row = (p, i) => `<button type="button" class="row" data-i="${i}" aria-pressed="false"><img src="${p.img}" alt="" width="640" height="640" loading="lazy"><span class="nm">${esc(p.name)}</span><span class="pr">${price(p)}</span></button>`;
+  const water = D.products.filter(p => !/공기청정기|비데/.test(p.name)).length;
+  lineup.innerHTML = `<h3>정수기</h3>${D.products.slice(0, water).map(row).join('')}<h3>공기청정기, 비데</h3>${D.products.slice(water).map((p, i) => row(p, i + water)).join('')}`;
+  const pick = i => {
+    const p = D.products[i];
+    stage.innerHTML = `<img src="${p.img}" alt="코웨이 ${esc(p.name)}" width="640" height="640"><div class="shelf"><div><p class="nm">${esc(p.name)}</p><p class="pr">${price(p)}</p></div><a class="btn btn-main" href="#consult">이 제품으로 상담 신청</a></div>`;
+    $$('.row', lineup).forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i));
+    $('a', stage).addEventListener('click', () => { $('#prod').value = opts[i]; });
+  };
+  lineup.addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; pick(+b.dataset.i);
+    // 휴대폰에서는 목록이 진열대 아래에 있어 바뀐 제품이 보이도록 올린다
+    if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' }); });
+  pick(0);
 
   $('#gifts').innerHTML = D.gifts.map(g => {
     const m = g.name.match(/^\[(.+?)\]\s*(.+)$/);
@@ -20,6 +28,8 @@
   $('#reviews').innerHTML = D.reviews.map(r => `<article class="review"><img src="${r.img}" alt="${esc(r.product)} 설치 사진" width="560" height="560" loading="lazy"><div class="tx">
     <div class="meta"><b>BEST</b><span class="stars" role="img" aria-label="별점 5점">${'<i class="ph-fill ph-star" aria-hidden="true"></i>'.repeat(5)}</span><span class="num">${r.date}</span></div>
     <p class="pd">${esc(r.product)}</p><p class="bd">${esc(r.text)}</p></div></article>`).join('');
+
+  $('#review').hidden = !D.reviews.length;
 
   // 넘기는 목록: 화살표와 진행 막대
   $$('.rail').forEach(rail => {
@@ -32,8 +42,7 @@
     rail.addEventListener('scroll', ask, { passive: true }); new ResizeObserver(ask).observe(rail);
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     btns.forEach(b => b.addEventListener('click', () => {
-      const w = rail.firstElementChild.offsetWidth + 14, n = Math.max(1, Math.floor(rail.clientWidth * .8 / w));
-      rail.scrollBy({ left: b.dataset.dir * w * n, behavior: calm.matches ? 'auto' : 'smooth' });
+      rail.scrollBy({ left: b.dataset.dir * Math.min(rail.clientWidth * .8, 900), behavior: calm.matches ? 'auto' : 'smooth' });
     }));
   });
 
