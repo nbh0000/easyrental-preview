@@ -16,7 +16,7 @@
       $$('[data-bg]').forEach(el => el.style.setProperty('--photo', `url("${at(el.dataset.bg)}")`));
       $$('[data-tel]').forEach(el => { el.href = 'tel:' + S.site.phone.replace(/[^0-9+]/g, ''); });
       if (/^https?:/.test(S.site.kakao)) $$('[data-kakao]').forEach(el => { el.href = S.site.kakao; el.target = '_blank'; el.rel = 'noopener'; });
-      ['hero', 'best', 'gift', 'why', 'faq', 'review'].forEach(k => { $('#' + k).hidden = !S[k].show; });
+      ['best', 'gift', 'why', 'faq', 'review'].forEach(k => { $('#' + k).hidden = !S[k].show; });
       document.title = S.site.title; document.documentElement.style.setProperty('--accent', S.site.color);
     }
   }
@@ -37,7 +37,8 @@
   lineup.innerHTML = [...new Set(products.map(p => p.group))].map(g => `${g ? `<h3>${esc(g)}</h3>` : ''}${products.filter(p => p.group === g).map(row).join('')}`).join('');
   const pick = i => {
     const p = products[i]; if (!p) return;
-    stage.innerHTML = `${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" width="640" height="640">` : ''}<div class="shelf"><div><p class="nm">${esc(p.name)}</p><p class="pr">${price(p)}</p></div><a class="btn btn-main" href="#consult">${esc(S.best.button)}</a></div>`;
+    const B = S.best, sale = (B.saleLabel ? `<p>${esc(B.saleLabel)}</p>` : '') + (B.saleTitle ? `<h2>${br(B.saleTitle)}</h2>` : '');
+    stage.innerHTML = `${sale && `<div class="sale">${sale}</div>`}${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" width="640" height="640">` : ''}<div class="shelf"><div><p class="nm">${esc(p.name)}</p><p class="pr">${price(p)}</p></div><a class="btn btn-main" href="#consult">${esc(B.button)}</a>${B.saleText ? `<p class="msg">${br(B.saleText)}</p>` : ''}</div>`;
     $$('.row', lineup).forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
     $('a', stage).addEventListener('click', () => choose(p.name));
   };
@@ -104,7 +105,7 @@
   // 하단 바: 첫 화면과 신청서에서는 숨긴다(같은 버튼이 이미 보인다)
   const seen = new Set(), dock = $('.dock');
   const dio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); dock.classList.toggle('off', seen.size > 0); });
-  [$('.hero .copy'), $('#end')].filter(Boolean).forEach(el => dio.observe(el));
+  [$('#end')].forEach(el => dio.observe(el));
 
   $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close],a')) d.close(); }));
   $('[data-menu]').addEventListener('click', () => $('#menu').showModal());

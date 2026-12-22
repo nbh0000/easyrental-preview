@@ -11,7 +11,7 @@
   const head = [show, ['label', '제목 위 작은 글'], ['title', '제목', 'area']];
   const PAGES = [
     { id: 'inq', name: '상담 신청', icon: 'chat-text' },
-    { id: 'best', name: '렌탈상품', icon: 'drop', parts: [['best', '섹션 문구', [...head, ['badge', '제목 옆 강조 문구'], ['button', '상품 아래 버튼']]]],
+    { id: 'best', name: '렌탈상품', icon: 'drop', parts: [['best', '섹션 문구', [...head, ['badge', '제목 옆 강조 문구'], ['saleLabel', '제품 카드 위 영문'], ['saleTitle', '제품 카드 위 제목', 'area'], ['saleText', '월 요금 아래 문구', 'area'], ['button', '상품 아래 버튼']]]],
       list: ['products', '상품 목록', [['name', '상품 이름'], ['group', '묶음 이름'], ['promo', '할인 월 요금 (숫자)'], ['price', '원래 월 요금 (비우면 숨김)'], ['img', '상품 사진', 'image']], p => `${p.group}${p.promo ? `, 월 ${p.promo}원` : ''}`] },
     { id: 'gift', name: '사은품', icon: 'gift', parts: [['gift', '섹션 문구', [show, ['wait', '품목 확정 전이라 빈 틀로 보이기', 'toggle'], ...head.slice(1), ['text', '제목 아래 설명', 'area'], ['empty', '빈 틀에 보일 글']]]],
       list: ['gifts', '사은품 목록', [['name', '품목 이름. [브랜드] 를 앞에 쓰면 브랜드가 따로 보입니다'], ['img', '사진', 'image']], () => ''], many: true },
@@ -25,7 +25,6 @@
       ['form', '신청서 문구', [['title', '제목'], ['text', '전화번호 위 설명'], ['callButton', '전화 버튼'], ['kakaoButton', '카카오톡 버튼'], ['name', '이름 칸'], ['namePh', '이름 칸 안내'], ['tel', '연락처 칸'], ['telPh', '연락처 칸 안내'], ['product', '선택 칸'], ['picked', '상품에서 고른 제품 앞 글자'], ['agree', '동의 문구'], ['agreeView', '동의 내용 보기'], ['button', '신청 버튼'], ['note', '버튼 아래 안내'], ['done', '접수된 뒤 안내', 'area'], ['errSend', '접수 실패 안내', 'area'], ['errName', '이름 오류'], ['errTel', '연락처 오류'], ['errAgree', '동의 오류'], ['image', '배경 사진', 'image']]],
       ['dock', '휴대폰 아래 고정 버튼', [['call', '전화'], ['kakao', '카카오톡'], ['form', '상담 신청']]]],
       list: ['needs', '선택 칸 항목', [['text', '항목 문구']], () => ''] },
-    { id: 'hero', name: '특가 배너', icon: 'image', hint: '지금은 꺼져 있습니다. 켜면 맨 위에 배너가 나옵니다.', hintIf: () => !S.hero.show, parts: [['hero', '문구와 사진', [show, ['label', '제목 위 영문'], ['title', '제목', 'area'], ['now', '크게 보일 월 요금 (숫자)'], ['tag', '요금 옆 제품 이름'], ['was', '원래 요금'], ['text', '설명', 'area'], ['button', '버튼'], ['alt', '제품 사진 설명 (화면 낭독용)'], ['imageP', '제품 사진 (배경이 투명한 PNG·WEBP)', 'image'], ['image', '배경 사진', 'image'], ['imageM', '휴대폰 배경 사진', 'image']]]] },
     { id: 'site', name: '기본 정보', icon: 'storefront', parts: [
       ['site', '이름과 연락처', [['brand', '상호'], ['tagline', '상호 옆 설명'], ['phone', '전화번호'], ['kakao', '카카오톡 채널 주소 (https://)'], ['color', '포인트 색상', 'color'], ['index', '네이버·구글 검색에 노출', 'toggle'], ['title', '검색 결과 제목'], ['description', '검색 결과 설명', 'area']]],
       ['nav', '메뉴 이름', [['best', '렌탈상품'], ['gift', '사은품'], ['why', '렌탈 혜택'], ['faq', '자주 묻는 질문'], ['review', '설치 후기'], ['cta', '상담 신청 버튼']]]] },
