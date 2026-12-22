@@ -49,7 +49,7 @@ button,a,label,summary{touch-action:manipulation}button{font:inherit;color:inher
 .item:active{transform:scale(.985)}.item.on{border-color:var(--accent)}
 .item img,.item .slot-box{width:100%;aspect-ratio:1/.92;object-fit:cover;background:var(--bg-2);border:0;border-radius:0}
 .item .tx{display:block;padding:12px 14px 14px}.item .tx>*{display:block}.item small{font-size:.8125rem;line-height:1.4;color:var(--ink-3)}
-.item .nm{font-size:1.0625rem;font-weight:700;line-height:1.4}.item .off{font-size:.875rem;font-weight:600;line-height:1.5;color:var(--accent-ink)}
+.item .nm{font-size:1.0625rem;font-weight:700;line-height:1.4}
 .item .pr{margin-top:6px;line-height:1.25}.item .pr>*{display:block}.item .now b{font-size:1.5rem}
 .ask{display:grid;place-items:center;min-height:44px;margin:auto 12px 12px;border-radius:var(--r-btn);background:#fff;border:1px solid color-mix(in srgb,var(--accent) 38%,#fff);color:var(--accent);font-size:.9375rem;font-weight:700}
 .first{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 16%,#fff),var(--bg-2) 50%)}
@@ -64,10 +64,14 @@ button,a,label,summary{touch-action:manipulation}button{font:inherit;color:inher
 /* 특가: 신청서 바로 위. 영문과 숫자만 Archivo 기울임체 */
 .sale{padding-top:var(--section-y)}
 .sale-in{container-type:inline-size;padding:34px 16px 28px;border-radius:var(--r-panel);text-align:center;background:linear-gradient(rgb(255 255 255/.5),rgb(255 255 255/.12)),url(img/ripple.webp) 50%/cover}
-.sale-en{font:italic 800 clamp(1.75rem,8.6cqi,3.75rem)/1.1 Archivo,var(--font);font-stretch:110%;letter-spacing:-.035em;white-space:nowrap}.sale-en b{font-weight:800;color:var(--accent)}
+.sale-en{font:italic 800 clamp(1.5rem,8.6cqi,3.75rem)/1.1 Archivo,var(--font);font-stretch:110%;letter-spacing:-.035em;white-space:nowrap}.sale-en b{font-weight:800;color:var(--accent)}
 .sale h2{margin-top:8px;font-size:clamp(1.375rem,5.4cqi,2.125rem);font-weight:800}
 .sale-pr{display:flex;align-items:baseline;justify-content:center;gap:.12em;margin-top:14px;font-size:clamp(1.75rem,7cqi,3rem);font-weight:800;line-height:1}
 .sale-pr b{padding-inline:.04em .1em;font:italic 800 clamp(6.25rem,31cqi,12rem)/.92 Archivo,var(--font);font-stretch:110%;letter-spacing:-.06em;color:var(--accent)}
+.sale-pr img{display:none;width:clamp(170px,62cqi,470px);margin:4px .1em -.12em}.drawn{align-items:flex-end}.drawn img{display:block}
+.drawn b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sale h2{display:flex;align-items:center;justify-content:center;gap:14px}.sale h2::before,.sale h2::after{content:"";flex:1 1 0;max-width:72px;height:1px;background:var(--ink-3)}
+.sale-msg p{text-wrap:balance}
 .sale-msg{display:inline-flex;align-items:center;gap:14px;max-width:100%;margin-top:20px;padding:14px 18px;border-radius:var(--r-card);background:#fff;text-align:left}
 .sale-msg i{flex:none;font-size:34px;color:var(--accent)}.sale-msg p{padding-left:14px;border-left:1px solid var(--line-strong);line-height:1.55;color:var(--ink-2)}.sale-msg p::first-line{font-size:1.125rem;font-weight:800;color:var(--ink)}
 
@@ -202,7 +206,7 @@ footer{padding-block:28px calc(48px + env(safe-area-inset-bottom));font-size:.81
   .best-head{gap:6px;margin-bottom:18px}.best-head h1{font-size:1.75rem;letter-spacing:-.035em}.wrap>.pick{margin-bottom:2px}.promo{font-size:1rem}
 
   /* 상품: 흰 카드에 테두리, 할인액은 색 바탕으로 먼저 읽히게 */
-  .item{background:#fff;border-color:#d5dee6}.item .off{width:fit-content;margin:4px 0 2px;padding:3px 7px;border-radius:var(--r-xs);background:var(--accent-soft);font-size:.8125rem;font-weight:700;line-height:1.4}
+  .item{background:#fff;border-color:#d5dee6}
   .item .now b{font-size:1.625rem}.item .tx{padding:11px 12px 12px}
   .ask{margin:auto 10px 10px;border-color:transparent;background:var(--accent-soft)}
   .first{border-color:#d5dee6;background:var(--bg-2)}

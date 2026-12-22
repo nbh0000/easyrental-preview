@@ -18,7 +18,7 @@
       if (/^https?:/.test(S.site.kakao)) $$('[data-kakao]').forEach(el => { el.href = S.site.kakao; el.target = '_blank'; el.rel = 'noopener'; });
       ['best', 'gift', 'why', 'faq', 'review'].forEach(k => { $('#' + k).hidden = !S[k].show; });
       (S.order || []).forEach(k => $('#main').append($('#' + k)));
-      $('#main').append($('#sale'), $('#consult')); $('#sale-en').innerHTML = esc(S.best.saleLabel).replace(/ (\S+)$/, ' <b>$1</b>');
+      $('#main').append($('#sale'), $('#consult')); $('.sale-pr').classList.toggle('drawn', S.best.salePrice === '900'); $('#sale-en').innerHTML = esc(S.best.saleLabel).replace(/ (\S+)$/, ' <b>$1</b>');
       document.title = S.site.title; document.documentElement.style.setProperty('--accent', S.site.color);
     }
   }
@@ -35,11 +35,10 @@
 
   // 첫 상품은 크게, 나머지는 사진 카드로. 카드 전체가 신청서로 이어진다
   const price = p => `<span class="pr">${p.price ? `<span class="was num">월 ${esc(p.price)}원</span>` : ''}<span class="now num">월<b>${esc(p.promo)}</b>원</span></span>`;
-  const off = p => { const n = t => +String(t).replace(/[^0-9]/g, ''), d = n(p.price) - n(p.promo); return n(p.price) && n(p.promo) && d > 0 ? `<span class="off num">월 ${d.toLocaleString('ko-KR')}원 할인</span>` : ''; };
   const pic = (p, first) => p.img ? `<img src="${esc(p.img)}" alt="" width="640" height="640"${first ? ' fetchpriority="high"' : ''}>` : '<span class="slot-box"></span>';
   $('#goods').innerHTML = products.map((p, i) => { const B = S.best;
-    return i ? `<a class="item" href="#consult" data-i="${i}">${pic(p)}<span class="tx"><small>${esc(p.group)}</small><span class="nm">${esc(p.name)}</span>${off(p)}${price(p)}</span><span class="ask">${esc(S.dock.form)}</span></a>`
-      : `<a class="item first" href="#consult" data-i="0"><span class="tx"><small>${esc(p.group)}</small><span class="nm">${esc(p.name)}</span>${off(p)}${price(p)}</span>${pic(p, true)}<span class="btn btn-main">${esc(B.button)}</span></a>`; }).join('');
+    return i ? `<a class="item" href="#consult" data-i="${i}">${pic(p)}<span class="tx"><small>${esc(p.group)}</small><span class="nm">${esc(p.name)}</span>${price(p)}</span><span class="ask">${esc(S.dock.form)}</span></a>`
+      : `<a class="item first" href="#consult" data-i="0"><span class="tx"><small>${esc(p.group)}</small><span class="nm">${esc(p.name)}</span>${price(p)}</span>${pic(p, true)}<span class="btn btn-main">${esc(B.button)}</span></a>`; }).join('');
   $('#goods').style.setProperty('--rows', Math.max(1, Math.ceil((products.length - 1) / 3))); // PC 에서 첫 상품이 차지할 줄 수
   $('#goods').addEventListener('click', e => { const c = e.target.closest('.item'); if (c) choose(products[c.dataset.i]); });
 
