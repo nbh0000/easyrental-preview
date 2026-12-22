@@ -7,9 +7,9 @@
   --fs-h1:clamp(2rem,1.3rem + 2.7vw,3.5rem);--fs-h2:clamp(1.5rem,1.3rem + .8vw,2rem);--fs-h3:clamp(1.0625rem,1rem + .3vw,1.25rem);
   --fs-body:1rem;--fs-sm:.875rem;
   --r-xs:4px;--r-btn:6px;--r-card:10px;--r-panel:14px;
-  --max:1240px;--gutter:clamp(20px,5vw,56px);--section-y:clamp(24px,2vw + 14px,44px);
+  --max:1120px;--gutter:clamp(20px,5vw,56px);--section-y:clamp(24px,2vw + 14px,44px);
   --ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
-@media(min-width:1600px){:root{--max:1400px}}
+@media(min-width:1600px){:root{--max:1240px}}
 *,*::before,*::after{box-sizing:border-box}
 html{overscroll-behavior-x:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:8px}
 body{margin:0;font-family:var(--font);font-size:var(--fs-body);line-height:1.68;letter-spacing:-.01em;color:var(--ink);background:#e6edf3;isolation:isolate;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
@@ -80,7 +80,6 @@ button,a,label,summary{touch-action:manipulation}button{font:inherit;color:inher
 .ticket{border-radius:var(--r-panel);overflow:hidden;background:#fff;box-shadow:0 26px 48px -30px rgb(21 32 42/.6)}
 .ticket-head{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;padding:14px 20px;color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 94%,transparent),color-mix(in srgb,var(--accent) 72%,transparent)),var(--photo) 60% 40%/cover}
 .ticket-head h2{font-size:1.375rem}.ticket-head a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700}
-@media(min-width:700px){.lead-form{padding-block:12px 40px}.ticket{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.ticket-head{flex-direction:column;align-items:flex-start;justify-content:center;padding:28px}.ticket-head h2{font-size:1.75rem}}
 
 /* 렌탈 혜택: 상품과 같은 흰 판 안에서 바로 이어진다 */
 #best{background:#fff}#best .wrap{padding-bottom:4px}
@@ -149,7 +148,6 @@ footer{padding-block:28px calc(48px + env(safe-area-inset-bottom));font-size:.81
 .dock{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:auto auto 1fr;gap:8px;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#fff;border-top:1px solid var(--line);transition:transform .32s var(--ease),visibility .32s}
 .dock .btn{padding:0 14px;min-height:50px}.dock .tel{background:var(--ink);color:#fff}.dock.off{transform:translateY(105%);visibility:hidden}
 @media(orientation:landscape) and (max-height:500px){.dock{display:none}}
-@media(min-width:600px){.dock{padding-inline:max(var(--gutter),env(safe-area-inset-left))}}
 
 
 .privacy::backdrop{background:rgb(12 20 27/.55)}
@@ -238,14 +236,43 @@ footer{padding-block:28px calc(48px + env(safe-area-inset-bottom));font-size:.81
 .picked button{grid-column:3;grid-row:1/4;width:44px;height:44px;border:0;background:none;font-size:18px;color:var(--ink-2)}
 @media(min-width:600px) and (max-width:1099.98px){.gift:nth-child(5n+1) img{object-fit:contain;background:#fff}}
 
+/* 태블릿·PC: 휴대폰과 같은 분위기. 제목은 가운데, 카드는 흰 바탕에 테두리, 특가와 신청서는 한 덩어리 */
+@media(min-width:600px){
+  .section{padding-block:clamp(40px,4vw,60px)}
+  .rail-head h2,.why-body h2,.faq-head h2,.best-head h1{font-size:clamp(1.75rem,1.35rem + 1.3vw,2.375rem);letter-spacing:-.03em}
+  #main .pick,.best-head,.rail-head>div:first-child,.why-body,.faq-head{text-align:center}.pick,.promo{font-size:1.0625rem}
+  .best-head{flex-direction:column;gap:6px;margin-bottom:28px}.rail-head{position:static;justify-content:center;margin-bottom:24px}
+
+  #main>#best:first-child{padding-top:0}#main>#best:first-child .wrap{padding-top:44px}
+  #main>#best:first-child::before{content:"";position:absolute;inset:0 0 auto;height:520px;z-index:-1;background:linear-gradient(rgb(255 255 255/.3),#fff),url(img/ripple.webp) 50%/cover}
+
+  .item{background:#fff;border-color:#d5dee6}.first{background:var(--bg-2)}.ask{border-color:transparent;background:var(--accent-soft)}.item .now b{font-size:1.625rem}.first .now b{font-size:3.25rem}
+
+  .why{margin-top:56px}.why-top{display:block}.why-photo{border-radius:var(--r-panel) var(--r-panel) 0 0;position:relative;aspect-ratio:auto;height:clamp(230px,24vw,320px)}
+  .why-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 42%,#fff 97%)}
+  .why-body{position:relative;margin-top:-56px;padding:0}
+  .terms{gap:12px;margin-top:26px}.terms li{grid-template-columns:52px minmax(0,1fr);align-items:center;padding:20px;border:1px solid color-mix(in srgb,var(--accent) 24%,#fff);border-radius:var(--r-card);background:#fff}
+  .terms i{align-self:center;width:52px;height:52px;font-size:27px}.terms h3{align-self:end}.terms p{align-self:start;font-size:.9375rem;line-height:1.55}
+
+  .gift{border:1px solid #d5dee6}#gift .bar-now{margin:36px 124px 23px 0;height:4px;border-radius:2px}
+  #gift .arrows{display:flex;position:absolute;z-index:1;right:max(var(--gutter),calc((100% - var(--max))/2));bottom:clamp(40px,4vw,60px)}
+  #review .rail-head{position:relative}#hold{position:absolute;right:0;bottom:0}
+
+  .faq-head{padding:36px 32px}.faq summary{justify-content:flex-start}.faq summary::before{content:"Q";font-weight:800;color:var(--accent)}.faq summary i{margin-left:auto}
+
+  .sale{padding-top:0}.sale .wrap{max-width:none;padding-inline:0}.sale-in{border-radius:0;padding:60px 20px 84px;background:linear-gradient(rgb(255 255 255/.35),transparent 60%,rgb(230 238 244/.9)),url(img/ripple.webp) 50%/cover}
+  .sale-en{font-size:clamp(3rem,6cqi,4.25rem)}.sale-pr{font-size:2.5rem}.sale-pr img{width:clamp(360px,36cqi,480px)}
+  .lead-form{position:relative;z-index:1;margin-top:-48px;padding-block:0 56px}.lead-form .wrap{max-width:calc(680px + var(--gutter)*2)}
+  .ticket-head{padding:22px 32px}.form{padding:26px 32px 30px}.field input,.field select{height:56px}.form .btn{min-height:62px;font-size:1.125rem}
+
+  .dock{width:min(100%,680px);margin-inline:auto;grid-template-columns:64px 64px 1fr;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:0;border-radius:14px 14px 0 0;box-shadow:0 -10px 28px -14px rgb(21 32 42/.35)}
+  .dock .btn{min-height:56px;font-size:1.125rem}.dock :is(.tel,.btn-kakao){flex-direction:column;gap:1px;padding:0;font-size:.75rem;line-height:1.3}.dock i{font-size:22px}
+}
 /* PC: 첫 상품은 왼쪽에 길게, 나머지는 오른쪽에 세 개씩 */
 @media(min-width:1100px){
-  .goods{grid-template-columns:repeat(10,minmax(0,1fr));gap:14px}
-  .first{grid-column:1/span 4;grid-row:1/span var(--rows,2);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;background:linear-gradient(color-mix(in srgb,var(--accent) 13%,#fff),var(--bg-2) 34%)}
-  .first .tx{grid-area:1/1;padding:32px 32px 0}.first img{grid-area:2/1;width:100%;height:100%;min-height:220px;max-height:440px;padding:12px}.first .btn{grid-area:3/1;justify-self:stretch;margin:0 24px 24px;min-height:58px;font-size:1.125rem}
+  .goods{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .first{grid-column:1/span 4;grid-row:1/span var(--rows,2);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .first .tx{grid-area:1/1;padding:30px 28px 0}.first .nm{font-size:1.875rem}.first .now b{font-size:4.5rem}.first img{grid-area:2/1;width:100%;height:100%;min-height:220px;max-height:440px;padding:12px}.first .btn{grid-area:3/1;justify-self:stretch;margin:0 20px 20px;min-height:60px;font-size:1.125rem}
   .item:last-child:nth-child(3n+2){grid-column:span 6}
-  .why{margin-top:48px}.why-top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px}.why-photo{aspect-ratio:21/9}.terms{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 32px;margin-top:20px}
-  .faq .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}.faq-head{padding:36px 32px}
-  .sale-in{padding-block:48px 44px}.dock{grid-template-columns:auto auto minmax(0,1fr);padding-inline:max(24px,calc((100vw - var(--max))/2))}
-  .gift:nth-child(7n+1) img{object-fit:contain;background:#fff}
-  .ticket-head{padding:44px}.form{padding:32px 40px 34px}}
+  .terms{grid-template-columns:repeat(3,minmax(0,1fr))}.gift:nth-child(7n+1) img{object-fit:contain;background:#fff}
+}
