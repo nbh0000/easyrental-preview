@@ -193,4 +193,4 @@ footer b{display:block;font-size:1rem;color:#eef1f3;margin-bottom:8px}footer dl{
   .gift:nth-child(5n+1) img{flex:1 1 0px;min-height:0;height:0;aspect-ratio:auto}
   .gift:nth-child(5n+1) .gn{font-size:1.0625rem}
 }
-@media(min-width:480px) and (max-width:1023.98px){.terms li:first-child img{object-position:50% 34%}}
+@media(min-width:480px) and (max-width:1023.98px){.terms li:first-child img{object-position:50% 20%}}
